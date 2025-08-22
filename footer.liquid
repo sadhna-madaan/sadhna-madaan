@@ -1,0 +1,255 @@
+<!-- Product Grid -->
+<div class="product-grid">
+  <div class="product">
+    <img src="{{ 'image 822.png' | asset_url }}" alt="Tailored Jacket" class="main-illustration" loading="lazy">
+    <img src="{{ 'image 823.png' | asset_url }}" alt="Leather Bag" class="main-illustration" loading="lazy">
+    <img src="{{ 'image 824.png' | asset_url }}" alt="Check Shirt" class="main-illustration" loading="lazy">
+  </div>
+
+  <div class="product">
+    <img src="{{ 'image 825.png' | asset_url }}" alt="Black Jacket" class="main-illustration" loading="lazy">
+    <img src="{{ 'image 826.png' | asset_url }}" alt="Blue Denim" class="main-illustration" loading="lazy">
+    <img src="{{ 'image 827.png' | asset_url }}" alt="Red Dress" class="main-illustration" loading="lazy">
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+
+    <div class="modal-body">
+      <!-- Left: Product Image -->
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="Selected Product">
+      </div>
+
+      <!-- Right: Product Details -->
+      <div class="product-details">
+        <h2 id="modalTitle" class="product-title">Product Title</h2>
+        <p id="modalPrice" class="product-price">980,00€</p>
+        <p id="modalDescription" class="product-description">
+          This one-piece swimsuit is crafted from jersey featuring an allover micro Monogram motif in relief.
+        </p>
+      </div>
+    </div>
+
+    <!-- Color Options -->
+    <div class="variant-selectors">
+      <label>Color</label>
+      <div class="color-options">
+        <button class="color-btn active"><span>Grey</span></button>
+        <button class="color-btn"><span>Black</span></button>
+      </div>
+
+      <!-- Size Dropdown -->
+      <label for="size">Size</label>
+      <div class="select-wrapper">
+        <select id="size" class="size-dropdown">
+          <option value="">Choose your size</option>
+          <option>XS</option>
+          <option>S</option>
+          <option>M</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="add-to-cart-btn">ADD TO CART →</button>
+  </div>
+</div>
+ 
+
+<!-- Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const productImages = document.querySelectorAll('.main-illustration');
+    const modal = document.getElementById('productModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalPrice = document.getElementById('modalPrice');
+
+    // Image click → open modal
+    productImages.forEach(img => {
+      img.addEventListener('click', function() {
+        modalImage.src = this.src;
+        modalTitle.textContent = this.alt; 
+        modalDescription.textContent = "This one-piece swimsuit is crafted from jersey featuring an allover micro Monogram motif in relief.";
+        modalPrice.textContent = "980,00€"; // Example fixed price
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Close modal
+    function closeModalFunction() {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    closeModal.addEventListener('click', closeModalFunction);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModalFunction();
+    });
+
+    // Color button active state
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  });
+</script>
+
+<!-- CSS -->
+<style>
+/* Product grid */
+.product-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px;
+}
+.product {
+  display: flex;
+  gap: 20px;
+}
+.main-illustration {
+  width: 33%;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.main-illustration:hover {
+  transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.modal-content {
+  background: #fff;
+  max-width: 350px;
+  width: 70%;
+  position: relative;
+  padding: 25px;
+}
+.modal-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.modal-image {
+  flex: 1;
+}
+.modal-image img {
+  width: 1200px;
+  height:180px
+}
+.product-details {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+.product-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.product-price {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.product-description {
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Variant selectors */
+.variant-selectors label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  font-size: 14px;
+}
+.color-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.color-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #000;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.color-btn span {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+.color-btn.active {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+.color-btn.active span {
+  transform: translateX(-100%);
+}
+
+/* Size dropdown */
+.size-dropdown {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #000;
+  border-radius: 0;
+  font-size: 14px;
+  appearance: none;
+  {% comment %} background: url("data:image/svg+xml;utf8,<svg fill='black' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>") no-repeat right 10px center; {% endcomment %}
+  background-color: #fff;
+  background-size: 12px;
+}
+
+/* Add to cart button */
+.add-to-cart-btn {
+  margin-top: 20px;
+  padding: 14px;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.add-to-cart-btn:hover {
+  background: #333;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+</style>
